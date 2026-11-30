@@ -1,7 +1,7 @@
 "use strict";
 
 
-import { FindTrack, FindChart } from './tracklist.js';
+import { FindTrack, FindChart, FindSharedChartsByDescr } from './tracklist.js';
 
 
 export function	AddSharedChartNote( sharedChart, kind, noteText )
@@ -10,6 +10,13 @@ export function	AddSharedChartNote( sharedChart, kind, noteText )
 		sharedChart.notes = [];
 
 	sharedChart.notes.push( { 'kind': kind, 'text': noteText } );
+}
+
+
+export function AddTagNote( tracklist, tagStr, chartsDescr )
+{
+	for( const sharedChart of FindSharedChartsByDescr( tracklist, chartsDescr ) )
+		AddSharedChartNote( sharedChart, 'info', tagStr );
 }
 
 export function	GetSharedChartNote( sharedChart, kind )
